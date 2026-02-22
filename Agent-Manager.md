@@ -2,7 +2,7 @@
 
 Centralized parameter panel on the **AvatarCreator** GameObject. Changes apply to all agents in real-time.
 
-![Agent Manager](../../.github/media/AgentManager.png)
+![Agent Manager](images/AgentManager.png)
 
 ---
 
@@ -68,4 +68,4 @@ Export/import all parameters as JSON via the Inspector buttons.
 
 ---
 
-Next: [Architecture Overview](Architecture-Overview.md)
+Next: [Pipeline](Pipeline.md) | [Home](Home.md)

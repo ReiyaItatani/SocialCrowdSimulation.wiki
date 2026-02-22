@@ -20,7 +20,7 @@ Default assets are auto-loaded from `Sample/QuickStart/ForPrefabCreator/`. Expan
 
 **Create > SocialCrowdSimulation > Agent List** (or use `Sample/QuickStart/ForAvatarCreator/AgentsList_Example`)
 
-![Agent List](../../.github/media/AgentList.png)
+![Agent List](images/AgentList.png)
 
 | Field | Description |
 |-------|-------------|
@@ -50,7 +50,7 @@ Drag a PathGraph from `Sample/QuickStart/ForAvatarCreator/` into the scene.
 3. **Bake NavMesh** (Window > AI > Navigation)
 4. Click **Instantiate Avatars**
 
-![Avatar Creation](../../.github/media/create_avatar.gif)
+![Avatar Creation](images/create_avatar.gif)
 
 ---
 
@@ -58,8 +58,8 @@ Drag a PathGraph from `Sample/QuickStart/ForAvatarCreator/` into the scene.
 
 Press **Play**.
 
-![Simulation Running](../../.github/media/collision_avoidance.gif)
+![Simulation Running](images/collision_avoidance.gif)
 
 ---
 
-Next: [First-Person Camera](First-Person-Camera.md) | [Agent Manager](Agent-Manager.md)
+Next: [Editor Window](Editor-Window.md) | [Agent Manager](Agent-Manager.md)
