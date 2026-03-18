@@ -1,19 +1,20 @@
 # Pipeline
 
-Each agent runs a **5-layer pipeline** every frame. All layers communicate via immutable `readonly struct` data.
+Understand the 5-layer pipeline that drives every agent's behavior each frame.
 
-## Why This Design
+## Why this design
 
-This pipeline mirrors how humans actually navigate crowds:
+When you navigate a crowd, you follow a natural cognitive process:
 
-1. **Perceive** — see who is around you (L1-2)
-2. **Predict** — anticipate where they are heading (L3)
-3. **Decide** — choose which direction to go (L4)
-4. **Act** — move your body (L5)
+1. **Perceive** — you see who is around you (L1-2)
+2. **Predict** — you anticipate where they are heading (L3)
+3. **Decide** — you choose which direction to go (L4)
+4. **Act** — you move your body (L5)
 
-Each layer corresponds to a stage of this cognitive process. Because each stage is a separate interface, you can replace any one algorithm (e.g., swap the decision model from Social Force to ORCA) without affecting the others.
+Each pipeline layer corresponds to one stage of this process. Because each stage is a separate interface, you can replace any algorithm (for example, swap the decision model from Social Force to ORCA) without affecting the other layers.
 
----
+> [!NOTE]
+> All layers communicate through immutable `readonly struct` data. No layer mutates shared state.
 
 ## Overview
 
@@ -33,9 +34,7 @@ flowchart LR
 
 All layers also receive **AgentFrame** (Position, Direction, Speed) and **GroupContext** (group membership info).
 
----
-
-## Layer I/O
+## Layer reference
 
 ### L1-2: Perception + Attention
 
@@ -55,11 +54,9 @@ flowchart LR
     style AO fill:#d4edda,color:#000
 ```
 
----
-
 ### L3: Prediction
 
-Linear extrapolation of neighbor positions to predict future collisions.
+Extrapolates neighbor positions linearly to predict future collisions.
 
 ```mermaid
 flowchart LR
@@ -75,11 +72,9 @@ flowchart LR
     style PO fill:#d4edda,color:#000
 ```
 
----
-
 ### L4: Decision
 
-Combines **6 weighted forces** into a desired direction and speed.
+Combines **6 weighted forces** into a desired direction and speed. You configure force weights in the [Agent Manager](Agent-Manager).
 
 ```mermaid
 flowchart LR
@@ -97,10 +92,6 @@ flowchart LR
     style FW fill:#fff3cd,color:#000
     style DO fill:#d4edda,color:#000
 ```
-
-ForceWeights are configured in [Agent Manager](Agent-Manager.md).
-
----
 
 ### L5: Motor
 
@@ -123,11 +114,9 @@ flowchart LR
     style MO fill:#d4edda,color:#000
 ```
 
----
+## Swap a pipeline layer
 
-## Customization
-
-Each layer is defined by an interface. Implement it, attach to the correct child GameObject, and it works automatically.
+Each layer is defined by an interface. Implement it, attach your component to the correct child GameObject, and the pipeline picks it up automatically.
 
 | Layer | Interface | Child GameObject |
 |-------|-----------|-----------------|
@@ -136,15 +125,14 @@ Each layer is defined by an interface. Implement it, attach to the correct child
 | L4 | `IDecisionLayer` | `Pipeline/Decision/` |
 | L5 | `IMotorLayer` | `Pipeline/Motor/` |
 
-### How to Swap
+1. Open the agent prefab and navigate to **Pipeline/\<LayerName\>/**.
+2. Remove or disable the default component.
+3. Add your custom component that implements the layer interface.
 
-1. Open agent prefab → find `Pipeline/<LayerName>/`
-2. Remove or disable the default component
-3. Add your component
+> [!TIP]
+> The pipeline coordinator resolves layers with `GetComponentInChildren<T>()`. You do not need any additional wiring.
 
-The coordinator resolves via `GetComponentInChildren<T>()` — no other changes needed.
-
-### Example: Custom Decision Layer
+### Example: custom decision layer
 
 ```csharp
 public class ORCADecisionLayer : MonoBehaviour, IDecisionLayer
@@ -164,8 +152,8 @@ public class ORCADecisionLayer : MonoBehaviour, IDecisionLayer
 }
 ```
 
-Set debug force vectors to `Vector3.zero` if not needed.
+Set debug force vectors to `Vector3.zero` if your custom layer does not compute them.
 
----
+## Next steps
 
-Back to: [Home](Home.md)
+- [Agent Manager](Agent-Manager) — tune the force weights used by L4

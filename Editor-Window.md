@@ -1,59 +1,72 @@
 # Editor Window
 
-**CollisionAvoidance > Social Crowd Simulation**
+Reference for the Social Crowd Simulation editor window and its three panels.
+
+To open, select **CollisionAvoidance > Social Crowd Simulation**.
 
 ![Editor Window](images/editor-window-overview.png)
 
----
+## Prerequisites
 
-## Scene Setup
+- Social Crowd Simulation package installed ([Installation](Installation))
 
-Creates an **AvatarCreator** GameObject and adds required tags (`Agent`, `Group`, `Wall`, `Object`, `Obstacle`).
+## Scene Setup panel
 
-Click **Create AvatarCreator** — run once per scene.
+Creates an **AvatarCreator** GameObject in the scene and adds required tags.
 
----
+Click **Create AvatarCreator** to create the GameObject. The following tags are added automatically:
 
-## Auto Setup
+| Tag | Purpose |
+|-----|---------|
+| `Agent` | Identifies agent GameObjects |
+| `Group` | Identifies group-member agents |
+| `Wall` | Marks wall colliders for avoidance |
+| `Object` | General object tag |
+| `Obstacle` | Marks obstacle colliders for avoidance |
 
-Converts Humanoid models into agent prefabs.
+> [!IMPORTANT]
+> Run **Create AvatarCreator** once per scene before spawning agents.
+
+## Auto Setup panel
+
+Converts Humanoid models into fully configured agent prefabs.
 
 ![Auto Setup](images/auto-setup-window.png)
 
-### Steps
+### Drop zone
 
-1. Drag Humanoid model(s) into the **drop zone**
-2. Prefab saved to `Assets/Resources/<ModelName>/Agent.prefab`
+Drag one or more Humanoid models into the drop zone. The package saves each agent prefab to `Assets/Resources/<ModelName>/Agent.prefab`.
 
-Default assets auto-load from `Sample/QuickStart/ForPrefabCreator/`. Expand **Advanced Settings** to override:
+### Advanced Settings
 
-| Asset | |
-|-------|-|
-| Motion Matching Data | Animation database |
-| Animator Controller | State machine |
-| FOV Mesh | Field-of-view detection |
+The package loads default assets from `Sample/QuickStart/ForPrefabCreator/`. Expand **Advanced Settings** to override:
+
+| Asset | Description |
+|-------|-------------|
+| Motion Matching Data | Animation database for motion matching |
+| Animator Controller | State machine for animation control |
+| FOV Mesh | Mesh used for field-of-view detection |
 | Avatar Mask | Upper body animation mask |
-| SmartPhone Mesh | Phone prop model |
-| Audio Clips | Agent voice lines |
+| SmartPhone Mesh | Phone prop model for phone-use animations |
+| Audio Clips | Voice lines for the agent |
 
 ### Validation
 
-- Model must have **Animator** component
-- Animator rig must be **Humanoid**
-- Status banner: Green = ready, Yellow = missing assets
+> [!WARNING]
+> The model must have an **Animator** component with a **Humanoid** rig. The status banner shows green when the model is ready and yellow when assets are missing.
 
----
+## Create Player panel
 
-## Create Player
+Adds a first-person controllable player to the scene.
 
-Adds a first-person controllable player.
+### Fields
 
+| Field | Description |
+|-------|-------------|
+| **Motion Matching Data** | Assign `Sample/QuickStart/ForPlayerCreator/MotionMatchingData.asset` |
+| **Humanoid Avatar** | Assign any Humanoid model |
 
-### Steps
-
-1. Assign **Motion Matching Data** — use `Sample/QuickStart/ForPlayerCreator/MotionMatchingData.asset`
-2. Assign **Humanoid Avatar** — any humanoid model
-3. Click **Create Player**
+Click **Create Player** to add the player to the scene.
 
 ### Controls
 
@@ -61,6 +74,7 @@ Adds a first-person controllable player.
 |-----|--------|
 | **WASD** | Move |
 
----
+## Next steps
 
-Next: [Environment Setup](Environment-Setup.md)
+- [Quick Start](Quick-Start) — step-by-step prefab and scene creation
+- [Agent Manager](Agent-Manager) — tune force weights and debug gizmos

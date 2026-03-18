@@ -1,14 +1,18 @@
 # Agent Manager
 
-Centralized parameter panel on the **AvatarCreator** GameObject. Changes apply to all agents in real-time.
+Configure force weights, goal parameters, motion matching, and debug gizmos for all agents.
+
+Select the **AvatarCreator** GameObject to view the Agent Manager in the Inspector.
 
 ![Agent Manager](images/AgentManager.png)
 
----
+## Prerequisites
 
-## Force Weights
+- AvatarCreator created via [Scene Setup](Editor-Window#scene-setup-panel)
 
-**L4 (Decision Layer)** combines 6 forces into the agent's desired direction:
+## Force weights
+
+The decision layer (L4) combines 6 forces into the agent's desired direction:
 
 ```
 DesiredDirection = normalize(
@@ -21,31 +25,31 @@ DesiredDirection = normalize(
 )
 ```
 
-Each weight (w) controls how strongly that force influences the final direction. The weights below are the default values:
+> [!NOTE]
+> L4 normalizes the sum of all weighted forces to produce the final desired direction. See [Pipeline > L4](Pipeline#l4-decision) for the full I/O diagram.
 
 | Weight | Default | Force | Description |
 |--------|---------|-------|-------------|
-| `toGoalWeight` | 1.5 | **ToGoal** | Steers agent toward its current goal position |
+| `toGoalWeight` | 1.5 | **ToGoal** | Steers the agent toward its current goal position |
 | `avoidNeighborWeight` | 0.5 | **Avoidance** | Evades agents in the immediate avoidance area |
 | `avoidanceWeight` | 2.3 | **Anticipated Collision** | Avoids predicted future collisions with neighbors |
 | `groupForceWeight` | 0.5 | **Group** | Maintains group formation (cohesion + repulsion + alignment) |
-| `wallRepForceWeight` | 0.3 | **Wall** | Repulsion from walls (`Wall` tagged objects) |
-| `avoidObstacleWeight` | 1.0 | **Obstacle** | Avoidance of obstacles (`Obstacle` tagged objects) |
+| `wallRepForceWeight` | 0.3 | **Wall** | Repels the agent from `Wall`-tagged objects |
+| `avoidObstacleWeight` | 1.0 | **Obstacle** | Steers the agent away from `Obstacle`-tagged objects |
 
-Each force is described in detail in the papers: [MIG2024](https://dl.acm.org/doi/10.1145/3677388.3696337) / [Computers & Graphics 2025](https://www.sciencedirect.com/science/article/pii/S009784932500127X).
+> [!TIP]
+> You can adjust force weights during Play mode to see changes in real time.
 
----
+For detailed force descriptions, see the papers: [MIG2024](https://dl.acm.org/doi/10.1145/3677388.3696337) / [Computers & Graphics 2025](https://www.sciencedirect.com/science/article/pii/S009784932500127X).
 
-## Goal Parameters
+## Goal parameters
 
 | Parameter | Default | Range |
 |-----------|---------|-------|
-| `goalRadius` | 2.0 | 0.1 - 5.0 |
-| `slowingRadius` | 3.0 | 0.1 - 5.0 |
+| `goalRadius` | 2.0 | 0.1–5.0 |
+| `slowingRadius` | 3.0 | 0.1–5.0 |
 
----
-
-## Motion Matching Parameters
+## Motion matching parameters
 
 | Parameter | Default |
 |-----------|---------|
@@ -53,13 +57,15 @@ Each force is described in detail in the papers: [MIG2024](https://dl.acm.org/do
 | `PositionAdjustmentHalflife` | 0.1 |
 | `PosMaximumAdjustmentRatio` | 0.1 |
 
----
+## Debug gizmos
 
-## Debug Gizmos
+> [!TIP]
+> Enable gizmos during Play mode to visualize force vectors and motion matching data in the Scene view.
 
-### Path Controller
-| Toggle | |
-|--------|-|
+### Path controller
+
+| Toggle | Description |
+|--------|-------------|
 | `ShowAvoidanceForce` | Urgent avoidance vector |
 | `ShowAnticipatedCollisionAvoidance` | Anticipated collision vector |
 | `ShowGoalDirection` | Goal direction |
@@ -68,21 +74,21 @@ Each force is described in detail in the papers: [MIG2024](https://dl.acm.org/do
 | `ShowWallForce` | Wall repulsion vector |
 | `ShowObstacleAvoidanceForce` | Obstacle avoidance vector |
 
-### Motion Matching
-| Toggle | |
-|--------|-|
+### Motion matching
+
+| Toggle | Description |
+|--------|-------------|
 | `DebugSkeleton` | Skeleton visualization |
 | `DebugCurrent` | Current pose |
 | `DebugPose` | Target pose |
 | `DebugTrajectory` | Predicted trajectory |
 | `DebugContacts` | Contact points |
 
----
+## Save and load settings
 
-## Save / Load Settings
+Export or import all Agent Manager parameters as a JSON file using the **Save** and **Load** buttons in the Inspector.
 
-Export/import all parameters as JSON via the Inspector buttons.
+## Next steps
 
----
-
-Next: [Pipeline](Pipeline.md)
+- [Pipeline](Pipeline) — understand how each force maps to a pipeline layer
+- [Environment Setup](Environment-Setup) — add walls and obstacles that respond to force weights

@@ -1,65 +1,65 @@
 # Quick Start
 
-[YouTube Tutorial](https://youtu.be/U8zkxdCCsnY) | Demo scene: `Sample/SocialCrowdSimulationDemo.unity`
+Create a crowd simulation scene in 10 minutes.
 
----
+> [!TIP]
+> Watch the [video tutorial](https://youtu.be/U8zkxdCCsnY) or open the demo scene at `Sample/SocialCrowdSimulationDemo.unity`.
 
-## Step 0: Create Agent Prefabs
+## What you build
 
-**CollisionAvoidance > Social Crowd Simulation** > **Auto Setup**
+In this tutorial, you create agent prefabs, define a crowd, place paths, and run the simulation. By the end, agents walk along paths, avoid each other, and navigate around obstacles.
 
-Drag and drop Humanoid models into the drop zone. Agent prefabs are saved to `Assets/Resources/<ModelName>/Agent.prefab`.
+## Prerequisites
+
+- Social Crowd Simulation package installed ([Installation](Installation))
+- An open Unity scene
+
+## Step 1: Create agent prefabs
+
+1. Open **CollisionAvoidance > Social Crowd Simulation > Auto Setup**.
+2. Drag one or more Humanoid models into the drop zone. The package saves agent prefabs to `Assets/Resources/<ModelName>/Agent.prefab`.
 
 ![Auto Setup](images/auto-setup-window.png)
 
-Default assets are auto-loaded from `Sample/QuickStart/ForPrefabCreator/`. Expand **Advanced Settings** to override.
+> [!NOTE]
+> The package loads default animation and mesh assets from `Sample/QuickStart/ForPrefabCreator/`. To use custom assets, expand **Advanced Settings**.
 
----
+## Step 2: Define the crowd
 
-## Step 1: Define the Crowd
-
-**Create > SocialCrowdSimulation > Agent List** (or use `Sample/QuickStart/ForAvatarCreator/AgentsList_Example`)
+1. Select **Create > SocialCrowdSimulation > Agent List**. A new AgentList asset appears in the Project window.
+2. Add entries for individual agents or groups.
 
 ![Agent List](images/AgentList.png)
 
-| Field | Description |
-|-------|-------------|
-| **Individual** | Solo walking agents + speed range |
-| **Group** | 2-3 agents walking together. Unique `groupName` required |
+> [!NOTE]
+> **Individual** agents walk alone at a configurable speed range. **Group** agents (2–3 per group) walk together — assign a unique **Group Name** to each group.
 
----
+## Step 3: Set up the scene
 
-## Step 2: Scene Setup
+1. Open **CollisionAvoidance > Social Crowd Simulation > Scene Setup**.
+2. Click **Create AvatarCreator**. An **AvatarCreator** GameObject appears in the Hierarchy with `AgentManager` and `AvatarCreatorQuickGraph` components.
 
-**CollisionAvoidance > Social Crowd Simulation** > **Scene Setup** > **Create AvatarCreator**
+## Step 4: Configure paths and spawn agents
 
-This creates an **AvatarCreator** GameObject with `AgentManager` + `AvatarCreatorQuickGraph`.
+1. Drag a PathGraph from `Sample/QuickStart/ForAvatarCreator/` into the scene.
+2. Select the **AvatarCreator** GameObject in the Hierarchy.
+3. Assign your **AgentsList** asset to the **AgentsList** field in the Inspector.
+4. Assign the **PathGraph** to the **QuickGraph** field.
+5. Set **SpawnRadius** and **SpawnMethod** (OnNode or OnEdge).
+6. Open **Window > AI > Navigation** and click **Bake**. A blue NavMesh overlay appears in the Scene view.
+7. Click **Instantiate Avatars**. Agent GameObjects appear at path nodes in the Hierarchy.
 
----
+> [!WARNING]
+> Bake the NavMesh before clicking **Instantiate Avatars**. Agents require a NavMesh to navigate.
 
-## Step 3: Path Setup & Spawn
+## Step 5: Run the simulation
 
-### 3.1 Place a PathGraph
-
-Drag a PathGraph from `Sample/QuickStart/ForAvatarCreator/` into the scene.
-
-### 3.2 Configure & Instantiate
-
-1. Assign **AgentsList** and **QuickGraph** on the AvatarCreator
-2. Set **SpawnRadius** and **SpawnMethod** (OnNode / OnEdge)
-3. **Bake NavMesh** (Window > AI > Navigation)
-4. Click **Instantiate Avatars**
-
-
----
-
-## Step 4: Run
-
-Press **Play**.
+1. Click **Play**. Agents walk along paths, avoid each other, and navigate around obstacles.
 
 ![Simulation Running](images/collision_avoidance.gif)
 
+## Next steps
 
----
-
-Next: [Editor Window](Editor-Window.md)
+- [Editor Window](Editor-Window) — explore all editor tools
+- [Environment Setup](Environment-Setup) — add walls and obstacles
+- [Pipeline](Pipeline) — understand the 5-layer architecture
