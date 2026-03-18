@@ -57,6 +57,8 @@ Drag a PathGraph from `Sample/QuickStart/ForAvatarCreator/` into the scene.
 
 Press **Play**.
 
+![Simulation Running](images/collision_avoidance.gif)
+
 
 ---
 
