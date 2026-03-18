@@ -50,7 +50,6 @@ Drag a PathGraph from `Sample/QuickStart/ForAvatarCreator/` into the scene.
 3. **Bake NavMesh** (Window > AI > Navigation)
 4. Click **Instantiate Avatars**
 
-![Avatar Creation](images/create_avatar.gif)
 
 ---
 
@@ -58,7 +57,6 @@ Drag a PathGraph from `Sample/QuickStart/ForAvatarCreator/` into the scene.
 
 Press **Play**.
 
-![Simulation Running](images/collision_avoidance.gif)
 
 ---
 

@@ -48,7 +48,6 @@ Default assets auto-load from `Sample/QuickStart/ForPrefabCreator/`. Expand **Ad
 
 Adds a first-person controllable player.
 
-![Create Player](images/create_player.gif)
 
 ### Steps
 

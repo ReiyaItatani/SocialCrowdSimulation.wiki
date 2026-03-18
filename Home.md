@@ -1,6 +1,5 @@
 # Social Crowd Simulation Wiki
 
-![Collision Avoidance](images/collision_avoidance.gif)
 
 [MIG2024 Paper](https://dl.acm.org/doi/10.1145/3677388.3696337) | [Computers & Graphics 2025](https://www.sciencedirect.com/science/article/pii/S009784932500127X)
 
